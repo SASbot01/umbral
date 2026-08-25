@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.9", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Ejecutar tests
+        run: python -m unittest discover -s tests -v
+      - name: Verificar ejemplo limpio (debe pasar, exit 0)
+        run: python dos_llaves.py ejemplos/skill-limpia --no-color --offline
+      - name: Verificar ejemplo dudoso (debe dar REVISAR, exit 1)
+        shell: bash
+        run: |
+          python dos_llaves.py ejemplos/skill-dudosa --no-color --offline; code=$?
+          test "$code" -eq 1
+      - name: Verificar ejemplo peligroso (debe dar NO INSTALAR, exit 2)
+        shell: bash
+        run: |
+          python dos_llaves.py ejemplos/skill-peligrosa --no-color --offline; code=$?
+          test "$code" -eq 2

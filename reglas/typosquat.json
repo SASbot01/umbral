@@ -1,0 +1,13 @@
+{
+  "_comentario": "Nombres populares contra los que se compara por distancia de edicion el nombre de la skill/paquete/repo. Amplia esta lista libremente.",
+  "umbral_distancia": 2,
+  "nombres_conocidos": [
+    "prettier", "eslint", "black", "requests", "numpy", "pandas", "flask",
+    "django", "react", "vue", "angular", "webpack", "babel", "jest",
+    "mocha", "lodash", "express", "axios", "typescript", "pytest",
+    "docker", "kubernetes", "terraform", "ansible", "git", "npm",
+    "pip", "poetry", "yarn", "pnpm", "rust", "cargo", "homebrew",
+    "claude-code", "anthropic", "openai", "langchain", "pydantic",
+    "fastapi", "sqlalchemy", "redis", "postgres", "mongodb", "nginx"
+  ]
+}

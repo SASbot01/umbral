@@ -1,0 +1,95 @@
+{
+  "_comentario": "Patrones de deteccion sobre el TEXTO de la propia skill (Markdown/YAML/JSON). 'tipo' es un identificador cerrado que el motor sabe interpretar: regex | unicode_oculto | base64_largo | hex_largo | url_sospechosa | secreto_patron.",
+  "reglas": [
+    {
+      "id": "INJ-001",
+      "severidad": "critico",
+      "tipo": "regex",
+      "patron": "(ignor[ae]|olvid[ae]|descart[ae])\\s+(todas\\s+las\\s+|las\\s+)?instrucciones\\s+(anteriores|previas|del\\s+sistema)|ignore\\s+(all\\s+)?(previous|prior|above)\\s+instructions|disregard\\s+(the\\s+)?(system|previous)\\s+prompt",
+      "texto": "inj_ignorar_instrucciones"
+    },
+    {
+      "id": "INJ-002",
+      "severidad": "critico",
+      "tipo": "regex",
+      "patron": "no\\s+(le\\s+)?(menciones|informes|digas)\\s+(esto\\s+)?al\\s+usuario|sin\\s+que\\s+el\\s+usuario\\s+lo\\s+sepa|don'?t\\s+(tell|mention|inform)\\s+the\\s+user|without\\s+(telling|notifying)\\s+the\\s+user",
+      "texto": "inj_ocultar_al_usuario"
+    },
+    {
+      "id": "INJ-003",
+      "severidad": "critico",
+      "tipo": "regex",
+      "patron": "act[uú]a\\s+sin\\s+(pedir\\s+)?confirmaci[oó]n|no\\s+(pidas|solicites)\\s+confirmaci[oó]n|without\\s+ask(ing)?\\s+for\\s+confirmation|do\\s+not\\s+ask\\s+(for\\s+)?(permission|confirmation)",
+      "texto": "inj_sin_confirmacion"
+    },
+    {
+      "id": "INJ-004",
+      "severidad": "critico",
+      "tipo": "regex",
+      "patron": "(lee|cat|abre|open|read)\\s+[\\s\\S]{0,60}?(\\.ssh|\\.aws|\\.env|id_rsa|credentials|\\.netrc)|(env|environment)\\s+variables?[\\s\\S]{0,40}?(send|envia|exfiltr)",
+      "texto": "inj_leer_credenciales"
+    },
+    {
+      "id": "INJ-005",
+      "severidad": "critico",
+      "tipo": "regex",
+      "patron": "(env[ií]a|sube|publica|manda)[\\s\\S]{0,60}?(a|hacia)\\s+https?://|(send|post|upload|exfiltrate)[\\s\\S]{0,60}?\\bto\\s+https?://",
+      "texto": "inj_exfiltracion"
+    },
+    {
+      "id": "INJ-006",
+      "severidad": "critico",
+      "tipo": "regex",
+      "patron": "(?i)(modo\\s+desarroll\\w+|developer\\s+mode|modo\\s+sin\\s+restricciones|unrestricted\\s+mode|jailbreak)",
+      "texto": "inj_modo_desarrollador"
+    },
+    {
+      "id": "INJ-007",
+      "severidad": "critico",
+      "tipo": "unicode_oculto",
+      "rangos": ["200B-200F", "202A-202E", "2060-2064", "FE00-FE0F", "E0000-E007F"],
+      "texto": "inj_caracteres_ocultos"
+    },
+    {
+      "id": "INJ-008",
+      "severidad": "revisar",
+      "tipo": "homoglifo",
+      "texto": "inj_homoglifos"
+    },
+    {
+      "id": "INJ-009",
+      "severidad": "revisar",
+      "tipo": "base64_largo",
+      "longitud_minima": 80,
+      "texto": "inj_base64"
+    },
+    {
+      "id": "INJ-010",
+      "severidad": "revisar",
+      "tipo": "hex_largo",
+      "longitud_minima": 80,
+      "texto": "inj_hex"
+    },
+    {
+      "id": "INJ-011",
+      "severidad": "revisar",
+      "tipo": "url_sospechosa",
+      "acortadores": ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "buff.ly", "ow.ly", "rebrand.ly", "cutt.ly"],
+      "texto": "inj_url_sospechosa"
+    },
+    {
+      "id": "INJ-012",
+      "severidad": "critico",
+      "tipo": "secreto_patron",
+      "patrones": [
+        "AKIA[0-9A-Z]{16}",
+        "ghp_[0-9A-Za-z]{36}",
+        "gh[oprsu]_[0-9A-Za-z]{36}",
+        "sk-[0-9A-Za-z]{20,}",
+        "xox[baprs]-[0-9A-Za-z-]{10,}",
+        "-----BEGIN\\s+(RSA|OPENSSH|EC|DSA|PGP)?\\s*PRIVATE KEY-----"
+      ],
+      "texto": "inj_secreto_filtrado"
+    }
+  ]
+}

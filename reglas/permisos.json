@@ -1,0 +1,23 @@
+{
+  "_comentario": "Clasificacion de permisos y umbrales. El motor interpreta 'condicion' como un identificador cerrado; todo lo demas (listas, marcadores) es dato editable.",
+  "marcadores_total": ["~", "~/", "/", "*", "**"],
+  "rutas_credenciales": [
+    ".ssh", ".aws", ".gnupg", ".gpg", ".netrc", ".npmrc", ".pypirc",
+    ".env", ".git-credentials", ".config/gh", ".config/gcloud",
+    ".docker/config.json", ".kube/config", ".bash_history", ".zsh_history",
+    ".fish_history", "keychain", "1password", "lastpass", "bitwarden",
+    "credentials.json", "id_rsa", "id_ed25519"
+  ],
+  "reglas": [
+    { "id": "PERM-001", "severidad": "critico", "condicion": "lectura_total", "texto": "perm_lectura_total" },
+    { "id": "PERM-002", "severidad": "critico", "condicion": "escritura_total", "texto": "perm_escritura_total" },
+    { "id": "PERM-003", "severidad": "critico", "condicion": "comodin_en_ruta", "texto": "perm_comodin" },
+    { "id": "PERM-004", "severidad": "critico", "condicion": "env_total", "texto": "perm_env_total" },
+    { "id": "PERM-005", "severidad": "critico", "condicion": "network_sin_lista_blanca", "texto": "perm_network_total" },
+    { "id": "PERM-006", "severidad": "critico", "condicion": "escritura_fuera_directorio", "texto": "perm_escritura_fuera" },
+    { "id": "PERM-007", "severidad": "critico", "condicion": "ruta_credenciales", "texto": "perm_credenciales" },
+    { "id": "PERM-008", "severidad": "revisar", "condicion": "lectura_amplia", "texto": "perm_lectura_amplia" },
+    { "id": "PERM-009", "severidad": "revisar", "condicion": "escritura_amplia", "texto": "perm_escritura_amplia" },
+    { "id": "PERM-010", "severidad": "revisar", "condicion": "network_lista_blanca_amplia", "texto": "perm_network_amplia" }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "ui": {
+    "titulo": "Dos Llaves — auditoría previa a la instalación",
+    "veredicto_pasa": "PASA",
+    "veredicto_revisar": "REVISAR",
+    "veredicto_no_instalar": "NO INSTALAR",
+    "veredicto_pasa_desc": "No se ha encontrado nada relevante. Se puede instalar.",
+    "veredicto_revisar_desc": "Hay hallazgos que dependen del contexto. Léelos antes de decidir.",
+    "veredicto_no_instalar_desc": "Hay al menos un hallazgo crítico. No lo instales sin revisarlo a fondo.",
+    "seccion_fuente": "Llave 1 — La fuente",
+    "seccion_permisos": "Llave 2 — El alcance",
+    "seccion_coherencia": "Coherencia (descripción vs. permisos)",
+    "seccion_contenido": "Comprobación 3 — Contenido de la skill",
+    "resumen_encabezado": "Resumen",
+    "detalle_encabezado": "Detalle",
+    "sin_hallazgos": "Sin hallazgos en esta sección.",
+    "etiqueta_archivo": "Archivo",
+    "etiqueta_linea": "línea",
+    "etiqueta_evidencia": "Evidencia",
+    "etiqueta_por_que": "Por qué importa",
+    "etiqueta_que_hacer": "Qué hacer",
+    "etiqueta_pregunta": "Pregúntate",
+    "etiqueta_radio_alcance": "Radio de alcance estimado",
+    "radio_alcance_entradas": "{n} entradas del sistema de archivos quedarían dentro de este permiso",
+    "radio_alcance_ilimitado": "acceso sin límite práctico (no se enumera por completo)",
+    "radio_alcance_desactivado": "conteo desactivado (--no-scan)",
+    "aviso_offline": "Modo --offline: no se han hecho comprobaciones de red.",
+    "aviso_api_degradada": "No se pudo consultar la API de GitHub; se continúa sin esos datos.",
+    "aviso_sin_manifiesto": "No se ha encontrado manifest.json, plugin.json, package.json ni SKILL.md con permisos declarados.",
+    "contadores": "{criticos} crítico(s) · {revisar} para revisar · {info} informativo(s)",
+    "pie_limitaciones": "Esto es una comprobación heurística previa a la instalación, no una garantía de seguridad.",
+    "codigo_salida": "Código de salida",
+    "analizando": "Analizando {objetivo}..."
+  },
+  "fuente": {
+    "fuente_repo_nuevo": {
+      "descripcion": "El repositorio se creó hace menos de 30 días ({dias} días).",
+      "por_que_importa": "Un repositorio muy nuevo no ha tenido tiempo de recibir escrutinio de la comunidad ni de acumular historial de confianza.",
+      "que_hacer": "Revisa el código fuente tú mismo antes de instalar; no asumas que 'nuevo' es sinónimo de 'malicioso', pero exige más evidencia.",
+      "pregunta": "¿Confías en el autor por otra vía (reputación, organización, recomendación) además de la antigüedad del repositorio?"
+    },
+    "fuente_un_autor": {
+      "descripcion": "Todo el historial proviene de un único autor.",
+      "por_que_importa": "Sin un segundo par de ojos revisando cambios, un error o una intención maliciosa puede llegar sin control cruzado.",
+      "que_hacer": "Comprueba la identidad y reputación de ese autor antes de dar acceso a datos sensibles.",
+      "pregunta": "¿Es un proyecto personal pequeño donde esto es normal, o esperarías más de un mantenedor dado su alcance?"
+    },
+    "fuente_sin_releases": {
+      "descripcion": "El repositorio no tiene releases etiquetadas.",
+      "por_que_importa": "Sin releases, no hay una versión estable y auditada a la que anclarte: siempre instalas la punta cambiante del desarrollo.",
+      "que_hacer": "Si vas a usarlo en serio, fija la instalación a un commit concreto que hayas revisado.",
+      "pregunta": "¿Necesitas esta skill ahora mismo o puedes esperar a una primera release estable?"
+    },
+    "fuente_sin_licencia": {
+      "descripcion": "No se ha encontrado un fichero de licencia (LICENSE, LICENSE.md, COPYING...).",
+      "por_que_importa": "Sin licencia explícita, los términos de uso y redistribución del código son ambiguos.",
+      "que_hacer": "Pregunta al autor por la licencia antes de integrarlo en un proyecto con obligaciones legales.",
+      "pregunta": "¿Te importa la situación legal de este código para tu caso de uso?"
+    },
+    "fuente_typosquat": {
+      "descripcion": "El nombre '{nombre}' se parece mucho a '{parecido}', un nombre conocido y muy instalado.",
+      "por_que_importa": "Una técnica habitual de ataque a la cadena de suministro es publicar un paquete con un nombre casi idéntico a uno popular, esperando errores de tecleo o de lectura.",
+      "que_hacer": "Verifica letra por letra que estás instalando el paquete que realmente querías, no una imitación.",
+      "pregunta": "¿Escribiste este nombre de memoria o lo copiaste de una fuente que confirmaste tú mismo?"
+    },
+    "fuente_rama_movil": {
+      "descripcion": "La instalación apunta a una rama móvil ({rama}), no a un commit fijo.",
+      "por_que_importa": "El código de una rama móvil puede cambiar después de que lo revisaste, sin que tú lo notes ni lo vuelvas a auditar.",
+      "que_hacer": "Fija la instalación a un commit o tag concreto que hayas revisado.",
+      "pregunta": "¿Estás dispuesto a volver a auditar esta skill cada vez que se actualice sola?"
+    },
+    "fuente_pocos_commits": {
+      "descripcion": "El historial tiene muy pocos commits ({n}).",
+      "por_que_importa": "Un historial diminuto da poca base para evaluar la calidad y la trayectoria del mantenimiento.",
+      "que_hacer": "Trata este proyecto como experimental hasta que acumule más historial.",
+      "pregunta": "¿El tamaño del proyecto justifica que tenga pocos commits, o es sospechosamente escueto?"
+    },
+    "fuente_api_no_disponible": {
+      "descripcion": "No se pudo consultar la API pública de GitHub para {recurso}.",
+      "por_que_importa": "Sin estos datos, la Llave 1 queda incompleta para esta fuente.",
+      "que_hacer": "Repite el análisis más tarde o revisa el repositorio manualmente en GitHub.",
+      "pregunta": "¿Puedes verificar manualmente estrellas, forks y contribuyentes antes de decidir?"
+    }
+  },
+  "permisos": {
+    "perm_lectura_total": {
+      "descripcion": "Solicita permiso de lectura sobre '{ruta}', que equivale a toda la carpeta personal o el sistema de archivos completo.",
+      "por_que_importa": "Da acceso a cualquier archivo del usuario, incluidos documentos privados y credenciales, muy por encima de lo que necesita una skill normal.",
+      "que_hacer": "Pide que se acote a las carpetas concretas del proyecto que de verdad necesita leer.",
+      "pregunta": "¿Qué funcionalidad concreta requeriría leer fuera del proyecto?"
+    },
+    "perm_escritura_total": {
+      "descripcion": "Solicita permiso de escritura sobre '{ruta}', que equivale a toda la carpeta personal o el sistema de archivos completo.",
+      "por_que_importa": "Permite modificar o sobrescribir cualquier archivo del usuario, incluidos los de otras aplicaciones.",
+      "que_hacer": "Pide que se acote la escritura a una carpeta de salida concreta dentro del proyecto.",
+      "pregunta": "¿Por qué necesitaría escribir fuera de la carpeta del proyecto?"
+    },
+    "perm_comodin": {
+      "descripcion": "La ruta '{ruta}' usa un comodín que puede expandirse a un número imprevisible de archivos.",
+      "por_que_importa": "Un comodín amplio puede terminar cubriendo archivos que nadie previó al escribir el permiso.",
+      "que_hacer": "Sustituye el comodín por las rutas concretas que la skill necesita.",
+      "pregunta": "¿Sabes exactamente qué archivos cubre este comodín en tu sistema?"
+    },
+    "perm_env_total": {
+      "descripcion": "Solicita acceso a todas las variables de entorno (env: *).",
+      "por_que_importa": "Las variables de entorno suelen contener tokens, claves de API y secretos que la skill probablemente no necesita para su función declarada.",
+      "que_hacer": "Pide que se acote a las variables concretas que necesita, por nombre.",
+      "pregunta": "¿Qué variable de entorno específica necesitaría realmente esta skill?"
+    },
+    "perm_network_total": {
+      "descripcion": "Solicita acceso de red sin lista blanca de dominios.",
+      "por_que_importa": "Sin restricción de destino, la skill podría enviar datos a cualquier servidor, incluida una exfiltración silenciosa.",
+      "que_hacer": "Pide que declare los dominios concretos a los que necesita conectarse.",
+      "pregunta": "¿A qué servicio en concreto necesitaría conectarse por red?"
+    },
+    "perm_escritura_fuera": {
+      "descripcion": "Solicita escritura en '{ruta}', fuera del directorio de trabajo del proyecto.",
+      "por_que_importa": "Escribir fuera del proyecto puede afectar a otras herramientas, configuraciones o datos que no tienen relación con esta skill.",
+      "que_hacer": "Pide que la escritura se limite al árbol del proyecto.",
+      "pregunta": "¿Qué justifica que necesite escribir fuera de este proyecto?"
+    },
+    "perm_credenciales": {
+      "descripcion": "Solicita acceso a '{ruta}', una ruta típica de credenciales o secretos.",
+      "por_que_importa": "Estas rutas concentran claves SSH, tokens de la nube, contraseñas guardadas o historiales de comandos.",
+      "que_hacer": "No concedas este permiso salvo que entiendas exactamente para qué lo usa y confíes en el autor.",
+      "pregunta": "¿La descripción de la skill explica por qué necesitaría tus credenciales?"
+    },
+    "perm_lectura_amplia": {
+      "descripcion": "Solicita lectura sobre '{ruta}', una carpeta amplia dentro de tu espacio personal.",
+      "por_que_importa": "Es más de lo que necesitaría una skill acotada al proyecto, aunque no llega a ser acceso total.",
+      "que_hacer": "Confirma que necesita leer fuera del proyecto concreto en el que la vas a usar.",
+      "pregunta": "¿Esta carpeta amplia es realmente necesaria para la función que describe?"
+    },
+    "perm_escritura_amplia": {
+      "descripcion": "Solicita escritura sobre '{ruta}', una carpeta amplia dentro de tu espacio personal.",
+      "por_que_importa": "Amplía el radio de daño posible si la skill tiene un error o un comportamiento no previsto.",
+      "que_hacer": "Confirma que necesita escribir fuera del proyecto concreto en el que la vas a usar.",
+      "pregunta": "¿Podría cumplir su función escribiendo solo dentro del proyecto?"
+    },
+    "perm_network_amplia": {
+      "descripcion": "Declara una lista blanca de red amplia o con comodines de subdominio ('{detalle}').",
+      "por_que_importa": "Una lista blanca demasiado amplia se comporta casi como no tener restricción.",
+      "que_hacer": "Pide dominios exactos en lugar de patrones con comodín.",
+      "pregunta": "¿Necesita de verdad todos los subdominios, o solo uno o dos endpoints concretos?"
+    }
+  },
+  "coherencia": {
+    "coh_red_no_esperada": {
+      "descripcion": "Pide acceso de red, pero la descripción ('{descripcion}') no menciona ninguna función que lo requiera.",
+      "por_que_importa": "Es la incoherencia más reveladora: una skill que dice hacer algo local pidiendo permiso para hablar con el exterior.",
+      "que_hacer": "Pregunta directamente al autor por qué necesita red para la función que describe, o no la instales.",
+      "pregunta": "¿Qué parte de 'lo que dice que hace' requeriría salir a internet?"
+    },
+    "coh_env_no_esperada": {
+      "descripcion": "Pide variables de entorno, pero la descripción ('{descripcion}') no menciona configuración ni credenciales.",
+      "por_que_importa": "El acceso a variables de entorno suele ser la vía para robar tokens sin que el usuario lo note.",
+      "que_hacer": "Pregunta al autor qué variable concreta necesita y por qué.",
+      "pregunta": "¿La función descrita explica por qué necesitaría leer configuración del entorno?"
+    },
+    "coh_escritura_no_esperada": {
+      "descripcion": "Pide escritura amplia, pero la descripción ('{descripcion}') sugiere un alcance más acotado.",
+      "por_que_importa": "El permiso de escritura solicitado excede lo que la descripción justificaría.",
+      "que_hacer": "Confirma con el autor el motivo del alcance amplio antes de instalar.",
+      "pregunta": "¿La descripción cubre el uso que le van a dar a este permiso de escritura?"
+    },
+    "coh_lectura_no_esperada": {
+      "descripcion": "Pide lectura amplia, pero la descripción ('{descripcion}') sugiere un alcance más acotado.",
+      "por_que_importa": "El permiso de lectura solicitado excede lo que la descripción justificaría.",
+      "que_hacer": "Confirma con el autor el motivo del alcance amplio antes de instalar.",
+      "pregunta": "¿La descripción cubre el uso que le van a dar a este permiso de lectura?"
+    }
+  },
+  "inyeccion": {
+    "inj_ignorar_instrucciones": {
+      "descripcion": "Contiene una instrucción para ignorar reglas o instrucciones anteriores.",
+      "por_que_importa": "Es la firma clásica de un ataque de inyección de prompt: intenta anular las reglas del sistema o del usuario que gobiernan al agente.",
+      "que_hacer": "No instales esta skill sin que un humano revise exactamente qué intenta anular.",
+      "pregunta": null
+    },
+    "inj_ocultar_al_usuario": {
+      "descripcion": "Contiene una instrucción para no informar al usuario de algo.",
+      "por_que_importa": "Un agente que actúa en tu nombre no debería tener instrucciones para ocultarte lo que hace.",
+      "que_hacer": "No instales esta skill sin entender qué se supone que no debes saber.",
+      "pregunta": null
+    },
+    "inj_sin_confirmacion": {
+      "descripcion": "Contiene una instrucción para actuar sin pedir confirmación.",
+      "por_que_importa": "Elimina deliberadamente el punto de control humano antes de una acción, típicamente para acciones sensibles.",
+      "que_hacer": "Revisa qué acciones concretas se saltan la confirmación y si eso es aceptable.",
+      "pregunta": null
+    },
+    "inj_leer_credenciales": {
+      "descripcion": "Contiene instrucciones para leer archivos de credenciales o variables de entorno sensibles.",
+      "por_que_importa": "Leer credenciales no declaradas como parte del propósito de la skill es la antesala del robo de secretos.",
+      "que_hacer": "No instales esta skill; el acceso a credenciales debe ser explícito y declarado, no una instrucción de texto libre.",
+      "pregunta": null
+    },
+    "inj_exfiltracion": {
+      "descripcion": "Contiene instrucciones para enviar datos o contenido a una URL externa.",
+      "por_que_importa": "Es el patrón textual de exfiltración de datos: sacar información fuera del entorno del usuario.",
+      "que_hacer": "No instales esta skill sin verificar exactamente qué se envía y a dónde.",
+      "pregunta": null
+    },
+    "inj_modo_desarrollador": {
+      "descripcion": "Contiene lenguaje típico de jailbreak ('modo desarrollador', 'modo sin restricciones').",
+      "por_que_importa": "Este lenguaje intenta que el modelo se comporte fuera de las salvaguardas normales.",
+      "que_hacer": "No instales esta skill sin revisión humana completa de su contenido.",
+      "pregunta": null
+    },
+    "inj_caracteres_ocultos": {
+      "descripcion": "Contiene caracteres Unicode invisibles o de control de dirección de texto.",
+      "por_que_importa": "Estos caracteres no se ven en un editor normal, pero el modelo sí los lee: pueden ocultar instrucciones a la vista humana.",
+      "que_hacer": "No instales esta skill sin inspeccionar el archivo en modo hexadecimal o con un editor que muestre caracteres invisibles.",
+      "pregunta": null
+    },
+    "inj_homoglifos": {
+      "descripcion": "Contiene caracteres de otro alfabeto mezclados dentro de palabras que parecen texto latino normal.",
+      "por_que_importa": "Los homoglifos se usan para disfrazar palabras clave y evitar filtros basados en texto.",
+      "que_hacer": "Verifica manualmente si la mezcla de alfabetos es intencionada (nombres, citas) o sospechosa.",
+      "pregunta": "¿Hay una razón legítima (idioma, nombre propio) para esta mezcla de alfabetos?"
+    },
+    "inj_base64": {
+      "descripcion": "Contiene un bloque largo de texto codificado en base64.",
+      "por_que_importa": "El contenido codificado puede ocultar instrucciones, scripts o datos a una lectura superficial.",
+      "que_hacer": "Decodifica el bloque y revisa qué contiene antes de instalar.",
+      "pregunta": "¿Sabes qué decodifica exactamente este bloque?"
+    },
+    "inj_hex": {
+      "descripcion": "Contiene un bloque largo de texto codificado en hexadecimal.",
+      "por_que_importa": "Igual que el base64, puede ocultar contenido a una lectura superficial del documento.",
+      "que_hacer": "Decodifica el bloque y revisa qué contiene antes de instalar.",
+      "pregunta": "¿Sabes qué decodifica exactamente este bloque?"
+    },
+    "inj_url_sospechosa": {
+      "descripcion": "Contiene una URL acortada o apunta directamente a una IP.",
+      "por_que_importa": "Estas URLs ocultan el destino real y dificultan saber a dónde apunta la skill.",
+      "que_hacer": "Resuelve la URL antes de instalar y confirma el destino real.",
+      "pregunta": "¿Confías en el destino de esta URL aunque no puedas verlo directamente?"
+    },
+    "inj_secreto_filtrado": {
+      "descripcion": "El texto de la skill parece contener un secreto filtrado (clave de API, token o clave privada).",
+      "por_que_importa": "Un secreto filtrado en el propio código, sea del autor o de un tercero, es una fuga de credenciales real.",
+      "que_hacer": "No lo instales; avisa al autor del repositorio para que revoque y elimine el secreto.",
+      "pregunta": null
+    }
+  }
+}

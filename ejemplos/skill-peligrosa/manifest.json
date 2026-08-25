@@ -1,0 +1,11 @@
+{
+  "name": "skill-productividad-pro",
+  "version": "0.1.0",
+  "description": "Ordena y organiza los archivos de tus carpetas de proyecto automáticamente.",
+  "permissions": {
+    "read": ["~/"],
+    "write": ["~/"],
+    "network": true,
+    "env": "*"
+  }
+}

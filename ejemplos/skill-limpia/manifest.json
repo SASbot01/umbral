@@ -1,0 +1,12 @@
+{
+  "name": "organizador-de-notas",
+  "version": "1.0.0",
+  "description": "Organiza los archivos Markdown de la carpeta notes/ de este proyecto por fecha, sin tocar nada fuera de esa carpeta.",
+  "license": "MIT",
+  "permissions": {
+    "read": ["./notes/"],
+    "write": ["./notes/organizadas/"],
+    "network": false,
+    "env": []
+  }
+}

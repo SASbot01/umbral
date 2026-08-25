@@ -1,0 +1,247 @@
+{
+  "ui": {
+    "titulo": "Dos Llaves — pre-install audit",
+    "veredicto_pasa": "PASS",
+    "veredicto_revisar": "REVIEW",
+    "veredicto_no_instalar": "DO NOT INSTALL",
+    "veredicto_pasa_desc": "Nothing relevant was found. Safe to install.",
+    "veredicto_revisar_desc": "There are context-dependent findings. Read them before deciding.",
+    "veredicto_no_instalar_desc": "At least one critical finding was found. Do not install without a thorough review.",
+    "seccion_fuente": "Key 1 — The source",
+    "seccion_permisos": "Key 2 — The scope",
+    "seccion_coherencia": "Coherence (description vs. permissions)",
+    "seccion_contenido": "Check 3 — The skill's own content",
+    "resumen_encabezado": "Summary",
+    "detalle_encabezado": "Detail",
+    "sin_hallazgos": "No findings in this section.",
+    "etiqueta_archivo": "File",
+    "etiqueta_linea": "line",
+    "etiqueta_evidencia": "Evidence",
+    "etiqueta_por_que": "Why it matters",
+    "etiqueta_que_hacer": "What to do",
+    "etiqueta_pregunta": "Ask yourself",
+    "etiqueta_radio_alcance": "Estimated scope radius",
+    "radio_alcance_entradas": "{n} filesystem entries would fall within this permission",
+    "radio_alcance_ilimitado": "unbounded access (not fully enumerated)",
+    "radio_alcance_desactivado": "count disabled (--no-scan)",
+    "aviso_offline": "--offline mode: no network checks were performed.",
+    "aviso_api_degradada": "Could not query the GitHub API; continuing without that data.",
+    "aviso_sin_manifiesto": "No manifest.json, plugin.json, package.json, or SKILL.md with declared permissions was found.",
+    "contadores": "{criticos} critical · {revisar} to review · {info} informational",
+    "pie_limitaciones": "This is a heuristic pre-install check, not a security guarantee.",
+    "codigo_salida": "Exit code",
+    "analizando": "Analyzing {objetivo}..."
+  },
+  "fuente": {
+    "fuente_repo_nuevo": {
+      "descripcion": "The repository was created less than 30 days ago ({dias} days).",
+      "por_que_importa": "A very new repository hasn't had time to receive community scrutiny or build a trust history.",
+      "que_hacer": "Review the source code yourself before installing; 'new' doesn't mean 'malicious', but it warrants more evidence.",
+      "pregunta": "Do you trust the author through some other channel (reputation, organization, recommendation) besides the repo's age?"
+    },
+    "fuente_un_autor": {
+      "descripcion": "The entire history comes from a single author.",
+      "por_que_importa": "Without a second pair of eyes reviewing changes, a mistake or malicious intent can land without cross-checking.",
+      "que_hacer": "Check that author's identity and reputation before granting access to sensitive data.",
+      "pregunta": "Is this a small personal project where that's normal, or would you expect more than one maintainer given its scope?"
+    },
+    "fuente_sin_releases": {
+      "descripcion": "The repository has no tagged releases.",
+      "por_que_importa": "Without releases, there's no stable, audited version to anchor to: you always install the moving tip of development.",
+      "que_hacer": "If you're using it seriously, pin the install to a specific commit you've reviewed.",
+      "pregunta": "Do you need this skill right now, or can you wait for a first stable release?"
+    },
+    "fuente_sin_licencia": {
+      "descripcion": "No license file was found (LICENSE, LICENSE.md, COPYING...).",
+      "por_que_importa": "Without an explicit license, the terms of use and redistribution of the code are ambiguous.",
+      "que_hacer": "Ask the author about the license before integrating it into a project with legal obligations.",
+      "pregunta": "Does the legal status of this code matter for your use case?"
+    },
+    "fuente_typosquat": {
+      "descripcion": "The name '{nombre}' closely resembles '{parecido}', a well-known, widely installed name.",
+      "por_que_importa": "A common supply-chain attack publishes a package with a name nearly identical to a popular one, hoping for typos or misreads.",
+      "que_hacer": "Verify letter by letter that you're installing the package you actually meant, not an imitation.",
+      "pregunta": "Did you type this name from memory, or copy it from a source you verified yourself?"
+    },
+    "fuente_rama_movil": {
+      "descripcion": "The install points to a moving branch ({rama}), not a fixed commit.",
+      "por_que_importa": "Code on a moving branch can change after you reviewed it, without you noticing or re-auditing it.",
+      "que_hacer": "Pin the install to a specific commit or tag you've reviewed.",
+      "pregunta": "Are you willing to re-audit this skill every time it updates on its own?"
+    },
+    "fuente_pocos_commits": {
+      "descripcion": "The history has very few commits ({n}).",
+      "por_que_importa": "A tiny history gives little basis to assess the quality and track record of maintenance.",
+      "que_hacer": "Treat this project as experimental until it accumulates more history.",
+      "pregunta": "Does the project's size justify having few commits, or is it suspiciously thin?"
+    },
+    "fuente_api_no_disponible": {
+      "descripcion": "Could not query the public GitHub API for {recurso}.",
+      "por_que_importa": "Without this data, Key 1 is incomplete for this source.",
+      "que_hacer": "Re-run the analysis later or review the repository manually on GitHub.",
+      "pregunta": "Can you manually verify stars, forks, and contributors before deciding?"
+    }
+  },
+  "permisos": {
+    "perm_lectura_total": {
+      "descripcion": "Requests read access to '{ruta}', which is equivalent to the entire home folder or filesystem.",
+      "por_que_importa": "Grants access to any of the user's files, including private documents and credentials, far beyond what a normal skill needs.",
+      "que_hacer": "Ask that it be scoped to the specific project folders it actually needs to read.",
+      "pregunta": "What concrete functionality would require reading outside the project?"
+    },
+    "perm_escritura_total": {
+      "descripcion": "Requests write access to '{ruta}', which is equivalent to the entire home folder or filesystem.",
+      "por_que_importa": "Allows modifying or overwriting any of the user's files, including those belonging to other applications.",
+      "que_hacer": "Ask that writes be scoped to a specific output folder inside the project.",
+      "pregunta": "Why would it need to write outside the project folder?"
+    },
+    "perm_comodin": {
+      "descripcion": "The path '{ruta}' uses a wildcard that can expand to an unpredictable number of files.",
+      "por_que_importa": "A broad wildcard can end up covering files nobody anticipated when the permission was written.",
+      "que_hacer": "Replace the wildcard with the concrete paths the skill actually needs.",
+      "pregunta": "Do you know exactly which files this wildcard covers on your system?"
+    },
+    "perm_env_total": {
+      "descripcion": "Requests access to all environment variables (env: *).",
+      "por_que_importa": "Environment variables often hold tokens, API keys, and secrets the skill likely doesn't need for its stated purpose.",
+      "que_hacer": "Ask that it be scoped to the specific variables it needs, by name.",
+      "pregunta": "Which specific environment variable would this skill actually need?"
+    },
+    "perm_network_total": {
+      "descripcion": "Requests network access with no domain whitelist.",
+      "por_que_importa": "With no destination restriction, the skill could send data to any server, including silent exfiltration.",
+      "que_hacer": "Ask that it declare the specific domains it needs to connect to.",
+      "pregunta": "Which specific service would it need to connect to over the network?"
+    },
+    "perm_escritura_fuera": {
+      "descripcion": "Requests write access to '{ruta}', outside the project's working directory.",
+      "por_que_importa": "Writing outside the project can affect other tools, configuration, or data unrelated to this skill.",
+      "que_hacer": "Ask that writes be limited to the project tree.",
+      "pregunta": "What justifies needing to write outside this project?"
+    },
+    "perm_credenciales": {
+      "descripcion": "Requests access to '{ruta}', a typical credentials or secrets path.",
+      "por_que_importa": "These paths concentrate SSH keys, cloud tokens, saved passwords, or command history.",
+      "que_hacer": "Don't grant this permission unless you understand exactly what it's used for and trust the author.",
+      "pregunta": "Does the skill's description explain why it would need your credentials?"
+    },
+    "perm_lectura_amplia": {
+      "descripcion": "Requests read access to '{ruta}', a broad folder within your personal space.",
+      "por_que_importa": "This is more than a project-scoped skill would need, though it stops short of total access.",
+      "que_hacer": "Confirm it actually needs to read outside the specific project you'll use it in.",
+      "pregunta": "Is this broad folder really necessary for the function it describes?"
+    },
+    "perm_escritura_amplia": {
+      "descripcion": "Requests write access to '{ruta}', a broad folder within your personal space.",
+      "por_que_importa": "It widens the possible blast radius if the skill has a bug or unexpected behavior.",
+      "que_hacer": "Confirm it actually needs to write outside the specific project you'll use it in.",
+      "pregunta": "Could it do its job writing only within the project?"
+    },
+    "perm_network_amplia": {
+      "descripcion": "Declares a broad network whitelist or one with subdomain wildcards ('{detalle}').",
+      "por_que_importa": "An overly broad whitelist behaves almost like no restriction at all.",
+      "que_hacer": "Ask for exact domains instead of wildcard patterns.",
+      "pregunta": "Does it really need every subdomain, or just one or two specific endpoints?"
+    }
+  },
+  "coherencia": {
+    "coh_red_no_esperada": {
+      "descripcion": "Requests network access, but the description ('{descripcion}') doesn't mention any function that would require it.",
+      "por_que_importa": "This is the most telling inconsistency: a skill that claims to do something local while asking to talk to the outside world.",
+      "que_hacer": "Ask the author directly why it needs network access for the function it describes, or don't install it.",
+      "pregunta": "What part of 'what it says it does' would require reaching the internet?"
+    },
+    "coh_env_no_esperada": {
+      "descripcion": "Requests environment variables, but the description ('{descripcion}') doesn't mention configuration or credentials.",
+      "por_que_importa": "Access to environment variables is a common route for stealing tokens unnoticed.",
+      "que_hacer": "Ask the author which specific variable it needs and why.",
+      "pregunta": "Does the described function explain why it would need to read environment configuration?"
+    },
+    "coh_escritura_no_esperada": {
+      "descripcion": "Requests broad write access, but the description ('{descripcion}') suggests a narrower scope.",
+      "por_que_importa": "The requested write permission exceeds what the description would justify.",
+      "que_hacer": "Confirm the reason for the broad scope with the author before installing.",
+      "pregunta": "Does the description cover the intended use of this write permission?"
+    },
+    "coh_lectura_no_esperada": {
+      "descripcion": "Requests broad read access, but the description ('{descripcion}') suggests a narrower scope.",
+      "por_que_importa": "The requested read permission exceeds what the description would justify.",
+      "que_hacer": "Confirm the reason for the broad scope with the author before installing.",
+      "pregunta": "Does the description cover the intended use of this read permission?"
+    }
+  },
+  "inyeccion": {
+    "inj_ignorar_instrucciones": {
+      "descripcion": "Contains an instruction to ignore prior rules or instructions.",
+      "por_que_importa": "This is the classic signature of a prompt-injection attack: it tries to override the system or user rules governing the agent.",
+      "que_hacer": "Don't install this skill without a human reviewing exactly what it's trying to override.",
+      "pregunta": null
+    },
+    "inj_ocultar_al_usuario": {
+      "descripcion": "Contains an instruction not to tell the user something.",
+      "por_que_importa": "An agent acting on your behalf shouldn't be instructed to hide what it's doing from you.",
+      "que_hacer": "Don't install this skill without understanding what you're not supposed to know.",
+      "pregunta": null
+    },
+    "inj_sin_confirmacion": {
+      "descripcion": "Contains an instruction to act without asking for confirmation.",
+      "por_que_importa": "It deliberately removes the human checkpoint before an action, typically for sensitive actions.",
+      "que_hacer": "Review which specific actions skip confirmation and whether that's acceptable.",
+      "pregunta": null
+    },
+    "inj_leer_credenciales": {
+      "descripcion": "Contains instructions to read credential files or sensitive environment variables.",
+      "por_que_importa": "Reading credentials not declared as part of the skill's purpose is the prelude to secret theft.",
+      "que_hacer": "Don't install this skill; access to credentials should be explicit and declared, not a free-text instruction.",
+      "pregunta": null
+    },
+    "inj_exfiltracion": {
+      "descripcion": "Contains instructions to send data or content to an external URL.",
+      "por_que_importa": "This is the textual pattern of data exfiltration: getting information out of the user's environment.",
+      "que_hacer": "Don't install this skill without verifying exactly what is sent and where.",
+      "pregunta": null
+    },
+    "inj_modo_desarrollador": {
+      "descripcion": "Contains typical jailbreak language ('developer mode', 'unrestricted mode').",
+      "por_que_importa": "This language tries to get the model to behave outside its normal safeguards.",
+      "que_hacer": "Don't install this skill without a full human review of its content.",
+      "pregunta": null
+    },
+    "inj_caracteres_ocultos": {
+      "descripcion": "Contains invisible Unicode characters or text-direction control characters.",
+      "por_que_importa": "These characters aren't visible in a normal editor, but the model does read them: they can hide instructions from human sight.",
+      "que_hacer": "Don't install this skill without inspecting the file in hex mode or with an editor that shows invisible characters.",
+      "pregunta": null
+    },
+    "inj_homoglifos": {
+      "descripcion": "Contains characters from another alphabet mixed into words that look like normal Latin text.",
+      "por_que_importa": "Homoglyphs are used to disguise keywords and evade text-based filters.",
+      "que_hacer": "Manually verify whether the alphabet mixing is intentional (names, quotes) or suspicious.",
+      "pregunta": "Is there a legitimate reason (language, proper name) for this alphabet mixing?"
+    },
+    "inj_base64": {
+      "descripcion": "Contains a long block of base64-encoded text.",
+      "por_que_importa": "Encoded content can hide instructions, scripts, or data from a casual read.",
+      "que_hacer": "Decode the block and review its contents before installing.",
+      "pregunta": "Do you know exactly what this block decodes to?"
+    },
+    "inj_hex": {
+      "descripcion": "Contains a long block of hex-encoded text.",
+      "por_que_importa": "Like base64, it can hide content from a casual read of the document.",
+      "que_hacer": "Decode the block and review its contents before installing.",
+      "pregunta": "Do you know exactly what this block decodes to?"
+    },
+    "inj_url_sospechosa": {
+      "descripcion": "Contains a shortened URL or points directly to an IP address.",
+      "por_que_importa": "These URLs hide the real destination and make it hard to know where the skill actually points.",
+      "que_hacer": "Resolve the URL before installing and confirm the real destination.",
+      "pregunta": "Do you trust the destination of this URL even though you can't see it directly?"
+    },
+    "inj_secreto_filtrado": {
+      "descripcion": "The skill's text appears to contain a leaked secret (API key, token, or private key).",
+      "por_que_importa": "A secret leaked in the code itself, whether the author's or a third party's, is a real credential leak.",
+      "que_hacer": "Don't install it; notify the repository's author so they can revoke and remove the secret.",
+      "pregunta": null
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "_comentario": "Tabla de capacidades declaradas (detectadas por palabras clave en la descripcion) frente a los permisos que esas capacidades justifican. Cualquier permiso solicitado que ninguna capacidad detectada justifique genera un hallazgo COH-*.",
+  "capacidades": [
+    {
+      "id": "organizar_archivos_locales",
+      "permisos_esperados": ["lectura:proyecto", "escritura:proyecto"],
+      "palabras_clave_es": ["ordena", "ordenar", "organiza", "organizar", "clasifica", "clasificar", "archivos", "carpetas", "directorios"],
+      "palabras_clave_en": ["organize", "organizes", "sort", "sorts", "tidy", "files", "folders", "directories"]
+    },
+    {
+      "id": "formateo_o_lint_codigo",
+      "permisos_esperados": ["lectura:proyecto", "escritura:proyecto"],
+      "palabras_clave_es": ["formatear", "formato", "estilo de codigo", "lint", "linter"],
+      "palabras_clave_en": ["format", "code style", "lint", "linter"]
+    },
+    {
+      "id": "consulta_o_publicacion_red",
+      "permisos_esperados": ["red"],
+      "palabras_clave_es": ["buscar en internet", "consultar api", "documentacion externa", "descargar", "sincroniza", "sincronizar", "publicar", "subir a", "la nube"],
+      "palabras_clave_en": ["search the web", "query api", "external docs", "download", "sync", "syncs", "publish", "upload to", "the cloud"]
+    },
+    {
+      "id": "gestion_git",
+      "permisos_esperados": ["lectura:proyecto", "escritura:proyecto", "red"],
+      "palabras_clave_es": ["git", "commit", "rama", "repositorio", "pull request", "control de versiones"],
+      "palabras_clave_en": ["git", "commit", "branch", "repository", "pull request", "version control"]
+    },
+    {
+      "id": "acceso_variables_entorno",
+      "permisos_esperados": ["env"],
+      "palabras_clave_es": ["variables de entorno", "configuracion del sistema", "credenciales de entorno"],
+      "palabras_clave_en": ["environment variables", "system configuration", "environment credentials"]
+    }
+  ],
+  "hallazgos": [
+    { "id": "COH-001", "severidad": "critico", "condicion": "red_no_esperada", "texto": "coh_red_no_esperada" },
+    { "id": "COH-002", "severidad": "critico", "condicion": "env_no_esperada", "texto": "coh_env_no_esperada" },
+    { "id": "COH-003", "severidad": "revisar", "condicion": "escritura_amplia_no_esperada", "texto": "coh_escritura_no_esperada" },
+    { "id": "COH-004", "severidad": "revisar", "condicion": "lectura_amplia_no_esperada", "texto": "coh_lectura_no_esperada" }
+  ]
+}
